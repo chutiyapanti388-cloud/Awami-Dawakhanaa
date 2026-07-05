@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>आवामी दवाखाना | यूनानी व आयुर्वेदिक चिकित्सालय, देवबंद</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Hind:wght@400;500;600;700&family=Teko:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2FAF8;
+    --bg-2:#E2F2ED;
+    --panel:#FFFFFF;
+    --ink:#0E211D;
+    --muted:#4C645D;
+    --teal:#0E5B52;
+    --teal-dark:#082F2A;
+    --accent:#17C3B2;
+    --accent-2:#0A9E90;
+    --gold:#E3A73A;
+    --line:rgba(14,33,29,0.10);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Hind', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .display{
+    font-family:'Manrope', sans-serif;
+    font-weight:800;
+    color:var(--teal-dark);
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'Teko', sans-serif;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent-2);
+    font-size:1.05rem;
+    font-weight:600;
+  }
+  a{color:inherit;}
+  img,svg{max-width:100%; display:block;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+  /* subtle digital grid backdrop */
+  .grid-bg{
+    background-image:
+      linear-gradient(rgba(14,91,82,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14,91,82,0.06) 1px, transparent 1px);
+    background-size:36px 36px;
+  }
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(242,250,248,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .headbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand-mark{width:42px; height:42px; flex-shrink:0;}
+  .brand-text h1{font-size:1.25rem; line-height:1.1;}
+  .brand-text span{font-size:0.78rem; color:var(--muted); font-family:'Hind'; font-weight:500;}
+  .nav-cta{
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    color:#fff; font-family:'Teko'; font-size:1.15rem;
+    letter-spacing:0.03em; padding:10px 22px; border-radius:999px; text-decoration:none;
+    white-space:nowrap; box-shadow:0 6px 16px rgba(23,195,178,0.28);
+  }
+
+  /* Hero */
+  .hero{
+    position:relative; padding:70px 24px 50px; text-align:center;
+    background:
+      radial-gradient(ellipse at 15% -10%, rgba(23,195,178,0.16), transparent 55%),
+      radial-gradient(ellipse at 90% 20%, rgba(14,91,82,0.12), transparent 50%),
+      var(--bg);
+  }
+  .hero .eyebrow{display:block; margin-bottom:14px;}
+  .hero h2{font-size:clamp(2.1rem, 6vw, 3.3rem); line-height:1.25; max-width:760px; margin:0 auto 18px;}
+  .hero p.lead{max-width:560px; margin:0 auto 30px; font-size:1.08rem; color:var(--muted);}
+  .hero-cta{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:46px;}
+  .btn-primary{
+    background:var(--teal); color:#fff; padding:13px 30px; border-radius:10px;
+    text-decoration:none; font-weight:700; font-size:0.98rem;
+    box-shadow:0 10px 24px rgba(8,47,42,0.18);
+  }
+  .btn-secondary{
+    border:1.5px solid var(--teal); color:var(--teal-dark); padding:13px 30px;
+    border-radius:10px; text-decoration:none; font-weight:700; font-size:0.98rem;
+    background:rgba(255,255,255,0.5);
+  }
+
+  /* pulse-vine signature svg */
+  .pulse-vine{max-width:680px; margin:0 auto;}
+  .pulse-vine path.stroke{
+    fill:none; stroke:var(--accent-2); stroke-width:2.5;
+    stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:1400; stroke-dashoffset:1400;
+    animation:draw 2.6s ease forwards;
+  }
+  .pulse-vine .leaf{fill:var(--gold); opacity:0; animation:fadein 1s ease forwards;}
+  .pulse-vine .leaf.l1{animation-delay:1.6s;}
+  .pulse-vine .leaf.l2{animation-delay:1.9s;}
+  .pulse-vine .leaf.l3{animation-delay:2.2s;}
+  .pulse-vine .leaf.l4{animation-delay:2.5s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes fadein{to{opacity:1;}}
+  @media (prefers-reduced-motion: reduce){
+    .pulse-vine path.stroke{stroke-dashoffset:0; animation:none;}
+    .pulse-vine .leaf{opacity:1; animation:none;}
+  }
+
+  /* section shell */
+  section{padding:60px 24px;}
+  .section-head{text-align:center; max-width:600px; margin:0 auto 40px;}
+  .section-head h3{font-size:clamp(1.7rem,4vw,2.3rem); margin-top:8px;}
+  .divider{
+    width:60px; height:3px; background:var(--gold); margin:0 auto; border-radius:2px;
+  }
+
+  /* specializations - glass cards */
+  .spec-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:22px; max-width:1000px; margin:0 auto;
+  }
+  .spec-card{
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(8px);
+    border:1px solid var(--line); border-radius:16px;
+    padding:26px 22px; position:relative; overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .spec-card:hover{transform:translateY(-4px); box-shadow:0 16px 30px rgba(8,47,42,0.10);}
+  .spec-card.featured{border:1.5px solid var(--accent); background:#fff;}
+  .spec-icon-wrap{
+    width:48px; height:48px; border-radius:12px; margin-bottom:14px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg, rgba(23,195,178,0.18), rgba(14,91,82,0.10));
+  }
+  .spec-icon{width:24px; height:24px; color:var(--teal);}
+  .spec-card h4{font-family:'Hind'; font-weight:700; font-size:1.15rem; color:var(--teal-dark); margin-bottom:8px;}
+  .spec-card p{font-size:0.94rem; color:var(--muted);}
+  .spec-tag{
+    position:absolute; top:14px; right:14px; font-family:'Teko'; font-size:0.85rem;
+    color:var(--gold); letter-spacing:0.06em; text-transform:uppercase;
+  }
+
+  /* about / trust */
+  .about{background:linear-gradient(160deg, var(--teal-dark), #0B4842); color:#EAF7F3;}
+  .about h3{color:#EAF7F3;}
+  .about-grid{
+    display:grid; grid-template-columns:1.1fr 1fr; gap:44px; align-items:center; max-width:1000px; margin:0 auto;
+  }
+  .about-grid p{color:#C7E4DC; margin-bottom:14px; font-size:1rem;}
+  .stat-row{display:flex; gap:28px; margin-top:24px; flex-wrap:wrap;}
+  .stat{font-family:'Teko'; font-size:2.2rem; color:var(--accent); line-height:1;}
+  .stat span{display:block; font-family:'Hind'; font-size:0.82rem; color:#C7E4DC; margin-top:4px;}
+  .doctor-card{
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:16px;
+    padding:28px; text-align:center; backdrop-filter:blur(6px);
+  }
+  .doctor-card .avatar{
+    width:84px; height:84px; border-radius:50%; margin:0 auto 14px;
+    background:linear-gradient(135deg, var(--accent), var(--gold));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Manrope'; font-weight:800; font-size:1.8rem; color:var(--teal-dark);
+  }
+  .doctor-card h4{font-family:'Hind'; font-weight:700; color:#fff; font-size:1.2rem;}
+  .doctor-card p{color:#C7E4DC; font-size:0.9rem; margin-top:4px;}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+
+  /* why us */
+  .why-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:26px; max-width:1000px; margin:0 auto; text-align:center;
+  }
+  .why-grid .num{font-family:'Manrope'; font-weight:800; font-size:2rem; color:var(--accent-2);}
+  .why-grid h5{font-family:'Hind'; font-weight:700; margin:6px 0; font-size:1.05rem;}
+  .why-grid p{font-size:0.9rem; color:var(--muted);}
+
+  /* contact */
+  .contact{background:var(--bg-2);}
+  .contact-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:34px; max-width:1000px; margin:0 auto;
+  }
+  .contact-info{background:#fff; border-radius:16px; padding:30px; border:1px solid var(--line);}
+  .contact-info h4{font-family:'Hind'; font-weight:700; margin-bottom:18px; font-size:1.2rem; color:var(--teal-dark);}
+  .info-row{display:flex; gap:12px; margin-bottom:16px; align-items:flex-start;}
+  .info-row .ico{width:22px; height:22px; flex-shrink:0; color:var(--accent-2); margin-top:2px;}
+  .info-row strong{display:block; font-size:0.95rem;}
+  .info-row span{font-size:0.88rem; color:var(--muted);}
+  .map-box{border-radius:16px; overflow:hidden; border:1px solid var(--line); min-height:280px;}
+  .map-box iframe{width:100%; height:100%; min-height:280px; border:0;}
+  @media (max-width:760px){.contact-grid{grid-template-columns:1fr;}}
+
+  footer{
+    background:var(--teal-dark); color:#AFCFC7; text-align:center; padding:30px 24px; font-size:0.85rem;
+  }
+  footer strong{color:#fff;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="headbar wrap" style="padding-left:0; padding-right:0;">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" stroke="#0E5B52" stroke-width="2"/>
+        <path d="M8 24 h6 l3 -9 l5 18 l4 -13 l3 9 h11" stroke="#17C3B2" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <h1>आवामी दवाखाना</h1>
+        <span>यूनानी व आयुर्वेदिक चिकित्सालय — देवबंद</span>
+      </div>
+    </div>
+    <a href="#contact" class="nav-cta">अपॉइंटमेंट</a>
+  </div>
+</header>
+
+<section class="hero grid-bg">
+  <span class="eyebrow">भरोसे का इलाज · तजुर्बे की दवा</span>
+  <h2>नब्ज़ पहचानें, बीमारी की जड़ मिटाएं</h2>
+  <p class="lead">आवामी दवाखाना, तहसील ढाल, देवबंद — गुर्दा (किडनी), शुगर, पित्ताशय की पथरी व अन्य पुराने रोगों के यूनानी व आयुर्वेदिक इलाज में विशेषज्ञ।</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">अपॉइंटमेंट के लिए संपर्क करें</a>
+    <a href="#specializations" class="btn-secondary">इलाज देखें</a>
+  </div>
+
+  <svg class="pulse-vine" viewBox="0 0 680 120" xmlns="http://www.w3.org/2000/svg">
+    <path class="stroke" d="M10 60 H160 L185 20 L210 100 L235 40 L255 60 H320
+      Q340 30 360 60 T400 60
+      L430 60 Q450 20 470 60 T520 60 H670" />
+    <ellipse class="leaf l1" cx="345" cy="42" rx="10" ry="5" transform="rotate(-30 345 42)"/>
+    <ellipse class="leaf l2" cx="410" cy="80" rx="10" ry="5" transform="rotate(25 410 80)"/>
+    <ellipse class="leaf l3" cx="455" cy="42" rx="9" ry="5" transform="rotate(-25 455 42)"/>
+    <ellipse class="leaf l4" cx="530" cy="80" rx="10" ry="5" transform="rotate(20 530 80)"/>
+  </svg>
+</section>
+
+<section id="specializations">
+  <div class="section-head">
+    <span class="eyebrow">हमारी विशेषज्ञता</span>
+    <h3>जिन रोगों का हम इलाज करते हैं</h3>
+    <div class="divider"></div>
+  </div>
+  <div class="spec-grid">
+    <div class="spec-card featured">
+      <span class="spec-tag">विशेष</span>
+      <div class="spec-icon-wrap"><svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3c-3 2-5 6-5 10a9 9 0 0018 0c0-4-2-8-5-10-1 3-2 5-4 5s-3-2-4-5z"/></svg></div>
+      <h4>गुर्दा रोग (किडनी)</h4>
+      <p>किडनी की पथरी, सूजन, कमजोरी व फेलियर की शुरूआती अवस्था — जड़ी-बूटी आधारित यूनानी इलाज से राहत।</p>
+    </div>
+    <div class="spec-card featured">
+      <span class="spec-tag">विशेष</span>
+      <div class="spec-icon-wrap"><svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2s6 7 6 12a6 6 0 01-12 0c0-5 6-12 6-12z"/><circle cx="12" cy="15" r="2.2"/></svg></div>
+      <h4>शुगर (मधुमेह)</h4>
+      <p>ब्लड शुगर को संतुलित रखने व दवा पर निर्भरता घटाने के लिए परखी हुई यूनानी-आयुर्वेदिक तरकीब।</p>
+    </div>
+    <div class="spec-card featured">
+      <span class="spec-tag">विशेष</span>
+      <div class="spec-icon-wrap"><svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3a3 3 0 016 0v4a5 5 0 01-1 3l1 3a4 4 0 01-4 5H10a4 4 0 01-4-5l1-3a5 5 0 01-1-3V6"/></svg></div>
+      <h4>पित्ताशय की पथरी</h4>
+      <p>गॉल ब्लैडर स्टोन व दर्द के लिए बिना ऑपरेशन, प्राकृतिक तरीकों से इलाज।</p>
+    </div>
+    <div class="spec-card">
+      <div class="spec-icon-wrap"><svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l3 4v14H6z"/><path d="M9 3v18M13 8h5"/></svg></div>
+      <h4>जिगर (लीवर) रोग</h4>
+      <p>पीलिया, फैटी लीवर व पाचन संबंधी समस्याओं का इलाज।</p>
+    </div>
+    <div class="spec-card">
+      <div class="spec-icon-wrap"><svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 15c1.5-2 6.5-2 8 0"/></svg></div>
+      <h4>बवासीर व पुराने रोग</h4>
+      <p>बवासीर, गैस, कब्ज़ जैसी पुरानी शिकायतों का जड़ से इलाज।</p>
+    </div>
+    <div class="spec-card">
+      <div class="spec-icon-wrap"><svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-9C1 8 3 4 7 4c2 0 4 1.5 5 3 1-1.5 3-3 5-3 4 0 6 4 4.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
+      <h4>जोड़ों व वात रोग</h4>
+      <p>घुटनों, कमर व जोड़ों के दर्द में यूनानी मालिश व दवा से राहत।</p>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="about-grid">
+    <div>
+      <span class="eyebrow" style="color:var(--accent);">हमारा तजुर्बा</span>
+      <h3>पुरानी हकीमी विरासत, आज के मरीज़ों के लिए</h3>
+      <p>आवामी दवाखाना बरसों से देवबंद व आस-पास के इलाकों के मरीज़ों का यूनानी व आयुर्वेदिक तरीके से इलाज कर रहा है। हर मरीज़ की नब्ज़, मिज़ाज व बीमारी की जड़ को समझकर दवा तैयार की जाती है।</p>
+      <p>हमारा मकसद सिर्फ लक्षण दबाना नहीं, बल्कि बीमारी को जड़ से खत्म करना है।</p>
+      <div class="stat-row">
+        <div class="stat">1000+<span>इलाज हुए मरीज़</span></div>
+        <div class="stat">100%<span>जड़ी-बूटी आधारित दवा</span></div>
+        <div class="stat">6<span>दिन खुला रहता है</span></div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="avatar">अ</div>
+      <h4>हकीम अय्यूब</h4>
+      <p>यूनानी चिकित्सक (BUMS)</p>
+      <p style="margin-top:10px; color:#EAF7F3;">"हर मरीज़ की तकलीफ को समझना ही आधा इलाज है।"</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <span class="eyebrow">हमें क्यों चुनें</span>
+    <h3>मरीज़ों का भरोसा हमारी पहचान है</h3>
+    <div class="divider"></div>
+  </div>
+  <div class="why-grid">
+    <div><div class="num">०१</div><h5>तजुर्बेकार इलाज</h5><p>सालों के तजुर्बे से बनाई गई असरदार दवाएं</p></div>
+    <div><div class="num">०२</div><h5>बिना साइड-इफेक्ट</h5><p>पूरी तरह जड़ी-बूटी व प्राकृतिक तत्वों से तैयार दवा</p></div>
+    <div><div class="num">०३</div><h5>किफायती इलाज</h5><p>हर तबके के मरीज़ की पहुंच में इलाज व दवा</p></div>
+    <div><div class="num">०४</div><h5>व्यक्तिगत सलाह</h5><p>हर मरीज़ की जांच व नब्ज़ के आधार पर अलग दवा</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-head">
+    <span class="eyebrow">संपर्क करें</span>
+    <h3>अपॉइंटमेंट व पता</h3>
+    <div class="divider"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h4>आवामी दवाखाना</h4>
+      <div class="info-row">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <div><strong>पता</strong><span>तहसील ढाल, देवबंद, सहारनपुर, उत्तर प्रदेश</span></div>
+      </div>
+      <div class="info-row">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <div><strong>समय</strong><span>सुबह 9:00 – रात 8:00 (सोमवार बंद)</span></div>
+      </div>
+      <div class="info-row">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M4 8l8 6 8-6"/></svg>
+        <div><strong>चिकित्सक</strong><span>हकीम अय्यूब</span></div>
+      </div>
+    </div>
+    <div class="map-box">
+      <iframe src="https://www.google.com/maps?q=Deoband,Saharanpur,Uttar+Pradesh&output=embed" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>आवामी दवाखाना</strong> — यूनानी व आयुर्वेदिक चिकित्सालय, तहसील ढाल, देवबंद</p>
+  <p style="margin-top:6px;">© 2026 सर्वाधिकार सुरक्षित</p>
+</footer>
+
+</body>
+</html>
